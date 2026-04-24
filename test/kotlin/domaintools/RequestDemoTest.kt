@@ -7,7 +7,7 @@ import org.junit.jupiter.api.DisplayName
 import org.junit.jupiter.api.Test
 
 @DisplayName("Запрос демонстрации продукта (Get a Demo)")
-class UC05RequestDemoTest : BaseTest() {
+class RequestDemoTest : BaseTest() {
 
     private fun demoPage() = DemoPage(driver, wait, actions).open(baseUrl)
 

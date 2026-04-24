@@ -5,7 +5,7 @@ import org.junit.jupiter.api.DisplayName
 import org.junit.jupiter.api.Test
 
 @DisplayName("Открытие и проверка главной страницы")
-class UC01HomepageTest : BaseTest() {
+class HomepageTest : BaseTest() {
 
     @Test
     @DisplayName("Заголовок вкладки содержит 'DomainTools'")
