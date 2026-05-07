@@ -12,7 +12,12 @@ class CompanyMenuPage(driver: WebDriver, wait: WebDriverWait, actions: Actions) 
         private val ABOUT_ITEM = By.xpath("//a[contains(normalize-space(),'About')]")
         private val CAREERS_ITEM = By.xpath("//a[contains(normalize-space(),'Career')]")
         private val NEWSROOM_ITEM = By.xpath("//a[contains(normalize-space(),'News')]")
-        private val ABOUT_LINK = By.xpath("//a[contains(@href,'about')]")
+        private val COMPANY_TRIGGER = By.xpath(
+            "//*[contains(normalize-space(),'Company') and (self::a or self::button or self::span)]"
+        )
+        private val ABOUT_LINK = By.xpath(
+            "//a[contains(@href,'/company/about') or contains(@href,'company/about')]"
+        )
         private val CAREERS_LINK = By.xpath("//a[contains(@href,'career') or contains(@href,'job')]")
     }
 
@@ -21,8 +26,8 @@ class CompanyMenuPage(driver: WebDriver, wait: WebDriverWait, actions: Actions) 
     fun isNewsroomItemVisible(): Boolean = findVisible(NEWSROOM_ITEM).isDisplayed
 
     fun clickAbout(): AboutPage {
-        findClickable(ABOUT_LINK).click()
-        waitUrl("about")
+        runCatching { hoverOver(findVisible(COMPANY_TRIGGER)) }
+        navigateViaLink(ABOUT_LINK, "about")
         return AboutPage(driver, wait, actions)
     }
 
